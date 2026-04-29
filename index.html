@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Tienda Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <div class="logo">🛍️ TechStore</div>
+                <input id="globalSearch" placeholder="Buscar productos..." class="global-search" style="padding:0.6rem;border:1px solid #ddd;border-radius:6px;min-width:220px;">
+            </div>
+            <div class="header-right">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="ri-shopping-cart-line"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="admin-btn" id="adminBtn">🔐 Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="hero">
+            <h1>Bienvenido a TechStore</h1>
+            <p>Los mejores productos tecnológicos al mejor precio</p>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Tu Carrito</h2>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Impuesto (10%):</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <button class="checkout-btn" id="checkoutBtn">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-modal-content">
+            <div class="password-modal-header">
+                <h2>🔐 Acceso Restringido</h2>
+                <p>Ingresa la contraseña para acceder al panel administrador</p>
+            </div>
+            <div class="password-modal-body">
+                <div class="password-form">
+                    <input type="password" class="password-input" id="passwordInput" placeholder="Contraseña">
+                    <div class="error-message" id="errorMessage">Contraseña incorrecta</div>
+                    <div class="password-buttons">
+                        <button class="btn-submit" id="submitPasswordBtn">Entrar</button>
+                        <button class="btn-close-password" id="closePasswordBtn">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2>⚙️ Panel Administrador</h2>
+                <button class="close-btn" id="closeAdminBtn">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div style="display:flex;gap:0.6rem;margin-bottom:1rem;">
+                    <button class="btn-save" id="salesHistoryBtn" style="padding:0.6rem 0.9rem;">Historial de ventas</button>
+                    <button class="btn-save" id="recentAddedBtn" style="padding:0.6rem 0.9rem;">Artículos recientemente agregados</button>
+                </div>
+                <h3 style="margin-bottom: 1.5rem; color: #333;">Agregar Nuevo Producto</h3>
+                <div class="form-group">
+                    <label for="productName">Nombre del Producto</label>
+                    <input type="text" id="productName" placeholder="Ej: iPhone 15">
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Precio ($)</label>
+                    <input type="number" id="productPrice" placeholder="Ej: 999.99" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stock/Existencia</label>
+                    <input type="number" id="productStock" placeholder="Ej: 10" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="productIcon">Emoji/Icono</label>
+                    <input type="text" id="productIcon" placeholder="Ej: 📱" maxlength="2">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Descripción</label>
+                    <textarea id="productDescription" placeholder="Describe el producto..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productTechDesc">Descripción técnica (ej: color, CPU, almacenamiento)</label>
+                    <textarea id="productTechDesc" placeholder="Ej: color: blanco; cpu: A17; ram: 8GB"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage1">Imagen Principal *</label>
+                    <input type="file" id="productImage1" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="productImage2">Imagen 2 (opcional)</label>
+                    <input type="file" id="productImage2" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="productImage3">Imagen 3 (opcional)</label>
+                    <input type="file" id="productImage3" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="productImage4">Imagen 4 (opcional)</label>
+                    <input type="file" id="productImage4" accept="image/*">
+                </div>
+                <div class="form-group" style="display:flex;align-items:center;gap:0.6rem;">
+                    <input type="checkbox" id="productOnSale">
+                    <label for="productOnSale" style="margin:0;">Marcar como oferta</label>
+                </div>
+                <div class="form-group">
+                    <label for="productDiscountPercent">Descuento (%)</label>
+                    <input type="number" id="productDiscountPercent" placeholder="Ej: 10" min="0" max="100">
+                </div>
+                <div class="form-group" style="display:flex;gap:0.6rem;align-items:center;">
+                    <input type="checkbox" id="productTimeLimited">
+                    <label for="productTimeLimited" style="margin:0;">Objeto por tiempo limitado</label>
+                    <input type="number" id="productExpireValue" placeholder="Duración" style="width:100px;margin-left:8px;" min="1">
+                    <select id="productExpireUnit" style="width:120px;">
+                        <option value="minutes">Minutos</option>
+                        <option value="hours">Horas</option>
+                        <option value="days">Días</option>
+                        <option value="weeks">Semanas</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn-save" id="addProductBtn">Agregar Producto</button>
+                    <button class="btn-cancel" id="closeAdminBtn2">Cerrar</button>
+                </div>
+
+                <div class="admin-products-list">
+                    <h3 style="margin-bottom: 1.5rem; color: #333;">Productos Actuales</h3>
+                    <div style="margin: 0.75rem 0;">
+                        <input type="text" id="adminSearch" placeholder="Buscar productos (admin)..." style="width:100%; padding:0.6rem; border:1px solid #ddd; border-radius:6px;">
+                    </div>
+                    <div id="adminProductsList">
+                        <!-- Admin products list will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content" id="quickViewContent"></div>
+    </div>
+
+    <!-- Sales History Modal -->
+    <div class="modal" id="salesHistoryModal">
+        <div class="modal-content" id="salesHistoryContent"></div>
+    </div>
+
+    <!-- Recently Added Modal -->
+    <div class="modal" id="recentAddedModal">
+        <div class="modal-content" id="recentAddedContent"></div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>
